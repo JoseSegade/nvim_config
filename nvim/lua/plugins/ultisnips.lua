@@ -1,7 +1,7 @@
 return {
     "SirVer/ultisnips",
 
-    requires = {
+    dependencies = {
         "honza/vim-snippets"
     }
 }
