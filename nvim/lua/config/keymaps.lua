@@ -1,4 +1,5 @@
 local wk = require("which-key")
+local tsbuiltin = require("telescope.builtin")
 
 local keymap = vim.keymap
 
@@ -20,6 +21,12 @@ keys = {
 
     { "<leader>sv", ":vsplit<CR>", desc = "New vertical split tab"}, -- Split Vertically
     { "<leader>sh", ":split<CR>", desc = "New horizontal split tab"}, -- Split Horizontally
+
+    { "<leader>ff", tsbuiltin.find_files, desc = "Telescope find files"}, -- Find files
+    { "<leader>fg", tsbuiltin.live_grep, desc = "Telescope live grep"}, -- Live Grep
+    { "<leader>fb", tsbuiltin.buffers, desc = "Telescope buffers"}, -- Buffers
+    { "<leader>fh", tsbuiltin.help_tags, desc = "Telescope help tags"}, -- Help tags
+
 }
 wk.add(keys)
 

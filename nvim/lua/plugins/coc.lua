@@ -1,6 +1,6 @@
     return {
         {
-            "nvim-telescope/telescope.nvim",
-            branch= "master",
+            "neoclide/coc.nvim",
+            branch = "release",
         }
     }
