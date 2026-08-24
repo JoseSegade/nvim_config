@@ -1,9 +1,9 @@
 return {
     "sudormrfbin/cheatsheet.nvim",
-    requires = {
+    dependencies = {
         {"nvim-telescope/telescope.nvim"},
         {"nvim-lua/popup.nvim"},
-        {"nvim-lua/pleanry.nvim"},
+        {"nvim-lua/plenary.nvim"},
     },
   config = function()
     local cheatsheet = require("cheatsheet")
