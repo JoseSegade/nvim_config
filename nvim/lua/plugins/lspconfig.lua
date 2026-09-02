@@ -22,10 +22,17 @@ return {
         require("lspconfig").pyright.setup({ capabilities = capabilities })
         require("lspconfig").clangd.setup({ capabilities = capabilities })
         require("lspconfig").ts_ls.setup({ capabilities = capabilities })
+        require("lspconfig").astro.setup({ capabilities = capabilities })
         require("lspconfig").tailwindcss.setup({ 
             capabilities = capabilities,
-            filetypes = { "astro", "html", "css", "javascript", "typescript", "tsx" },
+            filetypes = { 
+                "astro",
+                "html", 
+                "css", 
+                "javascript", 
+                "typescript", 
+                "tsx",
+            },
         })
-        require("lspconfig").astro.setup({ capabilities = capabilities })
     end
 }
