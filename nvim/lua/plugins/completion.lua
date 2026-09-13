@@ -1,5 +1,6 @@
 return {
     "hrsh7th/nvim-cmp",
+    lazy = false,
     dependencies = {
         "hrsh7th/cmp-nvim-lsp",
         "hrsh7th/cmp-buffer",
@@ -10,7 +11,7 @@ return {
     config = function()
         local cmp = require("cmp")
         local luasnip = require("luasnip")
-        
+
         cmp.setup({
             snippet = {
                 expand = function(args)
@@ -30,8 +31,5 @@ return {
                 { name = "luasnip" },
             },
         })
-        
-        -- Use LSP capabilities
-        local capabilities = require("cmp_nvim_lsp").default_capabilities()
     end
 }

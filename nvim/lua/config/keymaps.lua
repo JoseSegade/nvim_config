@@ -1,5 +1,6 @@
 local wk = require("which-key")
 local tsbuiltin = require("telescope.builtin")
+local term = require("utils.terminal_split")
 
 local keymap = vim.keymap
 local opts = { noremap = true, silent = true }
@@ -14,13 +15,19 @@ keymap.set("n", "<c-x>", ":bd<cr>", opts)
 
 keys = {
 
-    { "<c-h>", "<c-w>h", desc = "navigate left pane tab"}, -- navigate left
-    { "<c-j>", "<c-w>j", desc = "navigate down pane tab"}, -- navigate down
-    { "<c-k>", "<c-w>k", desc = "navigate up pane tab"}, -- navigate up
-    { "<c-l>", "<c-w>l", desc = "navigate right pane tab"}, -- navigate right
+    { "<c-h>", "<c-w>h", desc = "navigate left pane tab"},
+    { "<c-j>", "<c-w>j", desc = "navigate down pane tab"},
+    { "<c-k>", "<c-w>k", desc = "navigate up pane tab"},
+    { "<c-l>", "<c-w>l", desc = "navigate right pane tab"},
 
-    { "<leader>sv", ":vsplit<cr>", desc = "new vertical split tab"}, -- split vertically
-    { "<leader>sh", ":split<cr>", desc = "new horizontal split tab"}, -- split horizontally
+    { "<leader>sv", ":vsplit<cr>", desc = "new vertical split tab"},
+    { "<leader>sh", ":split<cr>", desc = "new horizontal split tab"},
+
+    { "<leader>sth", term.toggle_horizontal, desc = "new horizontal split terminal", mode = "n"},
+    { "<leader>stv", term.toggle_vertical, desc = "new vertical split terminal", mode = "n"},
+    { "<leader>sth", term.toggle_horizontal, desc = "new horizontal split terminal", mode = "t"},
+    { "<leader>stv", term.toggle_vertical, desc = "new vertical split terminal", mode = "t"},
+    { "<Esc>", "<C-\\><C-n>", desc = "Exit terminal mode", mode = "t"},
 
     ------- telescope ---------
     { "<leader>ff", tsbuiltin.find_files, desc = "telescope find files"}, -- find files
@@ -39,6 +46,33 @@ keys = {
     { "<leader>d", vim.diagnostic.open_float, desc = "diagnostics" },
     { "<leader>e", vim.diagnostic.setloclist, desc = "diagnostics location" },
     { "<leader>f", vim.lsp.buf.format, desc = "format document" },
+
+    -------- html / emmet -------------
+    { "<C-e>", "<plug>(emmet-expand-abbr)", desc = "emmet expand abbreviation", { mode = { "i", "n", "v", }}},
+    { "<C-e>n", "<plug>(emmet-next-edit-point)", desc = "emmet next edit point", { mode = { "i", "n", }}},
+    { "<C-e>N", "<plug>(emmet-prev-edit-point)", desc = "emmet prev edit point", { mode = { "i", "n", }}},
+    { "<C-e>u", "<plug>(emmet-update-tag)", desc = "emmet update tag", { mode = { "n", }}},
+    { "<C-e>d", "<plug>(emmet-balance-tag-inward)", desc = "emmet balance tag inward", { mode = { "n", "v", }}},
+    { "<C-e>D", "<plug>(emmet-balance-tag-outward)", desc = "emmet balance tag outward", { mode = { "n", "v", }}},
+
+    -------- markdown preview -------------
+    { "<leader>mdv", ":MarkdownPreview<cr>", desc = "markdown View" },
+    { "<leader>mdq", ":MarkdownPreviewStop<cr>", desc = "markdown Preview Stop (quit)" },
+
+    --------- vimtex (LaTeX) ----------------------
+    { "<leader>lc", "<plug>(vimtex-compile)", desc = "latex compile" },
+    { "<leader>lv", "<plug>(vimtex-view)", desc = "latex view" },
+    { "<leader>lq", "<plug>(vimtex-stop)", desc = "latex stop (quit)" },
+    { "<leader>lx", "<plug>(vimtex-clean)", desc = "latex clean files" },
+    { "<leader>le", "<plug>(vimtex-errors)", desc = "latex show errors" },
+    { "<leader>lt", "<plug>(vimtex-toc-open)", desc = "latex Open TOC" },
+    { "<leader>lf", "<plug>(vimtex-forward-search)", desc = "latex Forward Search" },
 }
 
 wk.add(keys)
+
+vim.api.nvim_create_autocmd("TermClose", {
+    callback = function(args)
+        term.close_on_exit(args.buf)
+    end,
+})
