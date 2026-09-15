@@ -29,6 +29,11 @@ keys = {
     { "<leader>stv", term.toggle_vertical, desc = "new vertical split terminal", mode = "t"},
     { "<Esc>", "<C-\\><C-n>", desc = "Exit terminal mode", mode = "t"},
 
+    { "<c-h>", "<C-\\><C-n><c-w>h", desc = "navigate left (terminal)", mode = "t"},
+    { "<c-j>", "<C-\\><C-n><c-w>j", desc = "navigate down (terminal)", mode = "t"},
+    { "<c-k>", "<C-\\><C-n><c-w>k", desc = "navigate up (terminal)", mode = "t"},
+    { "<c-l>", "<C-\\><C-n><c-w>l", desc = "navigate right (terminal)", mode = "t"},
+
     ------- telescope ---------
     { "<leader>ff", tsbuiltin.find_files, desc = "telescope find files"}, -- find files
     { "<leader>fg", tsbuiltin.live_grep, desc = "telescope live grep"}, -- live grep
@@ -60,13 +65,17 @@ keys = {
     { "<leader>mdq", ":MarkdownPreviewStop<cr>", desc = "markdown Preview Stop (quit)" },
 
     --------- vimtex (LaTeX) ----------------------
-    { "<leader>lc", "<plug>(vimtex-compile)", desc = "latex compile" },
-    { "<leader>lv", "<plug>(vimtex-view)", desc = "latex view" },
-    { "<leader>lq", "<plug>(vimtex-stop)", desc = "latex stop (quit)" },
-    { "<leader>lx", "<plug>(vimtex-clean)", desc = "latex clean files" },
-    { "<leader>le", "<plug>(vimtex-errors)", desc = "latex show errors" },
-    { "<leader>lt", "<plug>(vimtex-toc-open)", desc = "latex Open TOC" },
-    { "<leader>lf", "<plug>(vimtex-forward-search)", desc = "latex Forward Search" },
+    { "<leader>lc", "<Plug>(vimtex-compile)", desc = "latex compile" },
+    { "<leader>lv", "<Plug>(vimtex-view)", desc = "latex view" },
+    { "<leader>lq", "<Plug>(vimtex-stop)", desc = "latex stop (quit)" },
+    { "<leader>lx", "<Plug>(vimtex-clean)", desc = "latex clean files" },
+    { "<leader>le", "<Plug>(vimtex-errors)", desc = "latex show errors" },
+    { "<leader>lt", "<Plug>(vimtex-toc-open)", desc = "latex Open TOC" },
+    { "<leader>lf", "<Plug>(vimtex-forward-search)", desc = "latex Forward Search" },
+
+    --------- color picker -----------------------
+    { "<C-c>", "<Plug>(ccc-insert)", desc = "color picker insert", mode = "i" },
+    { "<C-c>", "<cmd>CccPick<CR>", desc = "color picker", mode = "n" },
 }
 
 wk.add(keys)
