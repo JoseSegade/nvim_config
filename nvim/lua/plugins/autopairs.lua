@@ -8,8 +8,8 @@ return {
                 lua = { "string", "source" },
                 javascript = { "string", "template_string" },
                 astro = { "string", "template_string" },
-                latex = false,
+                latex = true,
             }
         })
-    end
+    end,
 }

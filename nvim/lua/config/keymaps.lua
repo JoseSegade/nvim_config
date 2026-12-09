@@ -74,8 +74,8 @@ keys = {
     { "<leader>lf", "<Plug>(vimtex-forward-search)", desc = "latex Forward Search" },
 
     --------- color picker -----------------------
-    { "<C-c>", "<Plug>(ccc-insert)", desc = "color picker insert", mode = "i" },
-    { "<C-c>", "<cmd>CccPick<CR>", desc = "color picker", mode = "n" },
+    { "<C-c>p", "<Plug>(ccc-insert)", desc = "color picker insert", mode = "i" },
+    { "<leader>cp", "<cmd>CccPick<CR>", desc = "color picker", mode = "n" },
 }
 
 wk.add(keys)
