@@ -33,7 +33,7 @@ return {
         setup("ts_ls")
         setup("astro")
         setup("html")
-        setup("taiwindcss", {
+        setup("tailwindcss", {
             filetypes = {
                 "astro",
                 "html",
@@ -65,7 +65,7 @@ return {
             },
         })
 
-        setup("textlab", {
+        setup("texlab", {
             settings = {
                 textlab = {
                     build = {

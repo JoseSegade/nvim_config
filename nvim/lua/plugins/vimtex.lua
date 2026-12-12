@@ -10,8 +10,8 @@ return {
 
         vim.g.vimtex_compiler_latexmk = {
             options = {
-                "-pdf",
-                --"-pdflua",
+                --"-pdf",
+                "-pdflua",
                 --"-pdfxe",
                 "-verbose",
                 "-file-line-error",
@@ -21,13 +21,13 @@ return {
         }
 
         -- Open file
-        vim.g.vimtex_view_method = "mupdf"
+        vim.g.vimtex_view_method = "zathura"
         vim.g.vimtex_view_mupdf_sync = 1
         vim.g.vimtex_view_mupdf_sync_method = "synctex"
 
         -- Errors
         vim.g.vimtex_quickfix_mode = 1
-        vim.g.vimtex_quickfix_autojump = "never"
+        vim.g.vimtex_quickfix_autojump = 0
 
         -- Collapse sections
         vim.g.vimtex_fold_enabled = 1

@@ -1,10 +1,10 @@
 return {
-    {
-        "nvim-treesitter/nvim-treesitter",
-        branch = 'master', 
-        lazy = false,
-        build = ":TSUpdate",
-        ensure_installed = {
+    "nvim-treesitter/nvim-treesitter",
+    branch = 'main',
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+        local ensure_installed = {
             "c",
             "lua",
             "vim",
@@ -20,10 +20,7 @@ return {
             "tsx",
             "astro",
             "vue",
-        },
-        highlight = {
-            enable = true,
-            additional_vim_regex_highlighting = false,
         }
-    }
+        require("nvim-treesitter").install(ensure_installed)
+    end,
 }
